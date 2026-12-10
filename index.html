@@ -700,6 +700,7 @@ a.cat-item:hover .cat-arrow { color: var(--pink); }
 /* ---------- color bands ---------- */
 .band-lime {
   background: #FCE9F2;
+  --lime-deep: #4E7D21;
   --ink: #23201C; --ink-soft: #6B4257; --ink-faint: #96617B;
   --line: rgba(185, 42, 102, .20); --line-strong: rgba(185, 42, 102, .40);
   --pink: #B92A66; --pink-deep: #9C1F54;
@@ -721,6 +722,30 @@ a.cat-item:hover .cat-arrow { color: var(--pink); }
   .band-white { background: #201D19; }
   .band-gray { background: #232323; --line: #3A3A3A; --line-strong: #565656; }
 }
+
+/* ---------- front-half lime accents（前半だけ黄緑を少し増やす） ---------- */
+/* ヒーロー：ピンクの丸に寄り添う黄緑の丸モチーフ */
+.hero-grid::after {
+  content: ""; position: absolute; z-index: 0;
+  width: 180px; height: 180px; border-radius: 50%;
+  background: var(--lime-tint);
+  left: -84px; bottom: 6px;
+}
+@media (max-width: 640px) {
+  .hero-grid::after { width: 110px; height: 110px; left: -58px; bottom: 2px; }
+}
+/* 最新のお仕事・お知らせ：英語ラベルを黄緑に */
+#latest .latest-en, #news .latest-en { color: var(--lime-deep); }
+/* お知らせ：種類ラベルの一部を黄緑に */
+#news-list .news-item:nth-child(even) .news-kind { color: var(--lime-deep); }
+/* INDEX：ラベル先頭に黄緑のドット */
+.index-label::before {
+  content: ""; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--lime); flex-shrink: 0;
+}
+/* 代表的な仕事：セクション番号と「記事を読む」の下線を黄緑に */
+#selected .sec-head-text::before { color: var(--lime-deep); }
+#selected .sel-link { border-bottom-color: var(--lime); }
 
 /* ---------- footer ---------- */
 footer {
