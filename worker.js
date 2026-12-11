@@ -15,16 +15,33 @@ export default {
     if (url.pathname === "/favicon.png") {
       return new Response(b64ToBytes(FAVICON_B64), { headers: { "content-type": "image/png", "cache-control": "public, max-age=86400" } });
     }
+    if (url.pathname === "/sitemap.xml") {
+      const xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>https://portfolio.yuikataoka.workers.dev/</loc></url>\n</urlset>\n';
+      return new Response(xml, { headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=86400" } });
+    }
+    if (url.pathname === "/robots.txt") {
+      const txt = "User-agent: *\nAllow: /\n\nSitemap: https://portfolio.yuikataoka.workers.dev/sitemap.xml\n";
+      return new Response(txt, { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=86400" } });
+    }
     if (url.pathname === "/api/note") {
-      const api = "https://note.com/api/v2/creators/yuuuuui_ka/contents?kind=note&page=1";
-      const res = await fetch(api, { headers: { "user-agent": "Mozilla/5.0" }, cf: { cacheTtl: 3600, cacheEverything: true } });
-      const data = await res.json();
-      const items = (data.data.contents || []).slice(0, 6).map(c => ({
-        title: c.name,
-        url: "https://note.com/yuuuuui_ka/n/" + c.key,
-        date: c.publishAt,
-        eyecatch: c.eyecatch || null
-      }));
+      const pages = [1, 2];
+      let contents = [];
+      for (const p of pages) {
+        const api = "https://note.com/api/v2/creators/yuuuuui_ka/contents?kind=note&page=" + p;
+        const res = await fetch(api, { headers: { "user-agent": "Mozilla/5.0" }, cf: { cacheTtl: 3600, cacheEverything: true } });
+        const data = await res.json();
+        contents = contents.concat(data.data.contents || []);
+      }
+      const items = contents
+        .filter(c => c.publishAt && c.publishAt >= "2025-01-01")
+        .sort((a, b) => (a.publishAt < b.publishAt ? 1 : -1))
+        .slice(0, 6)
+        .map(c => ({
+          title: c.name,
+          url: "https://note.com/yuuuuui_ka/n/" + c.key,
+          date: c.publishAt,
+          eyecatch: c.eyecatch || null
+        }));
       return new Response(JSON.stringify(items), { headers: { "content-type": "application/json", "cache-control": "public, max-age=3600" } });
     }
     return env.ASSETS.fetch(request);

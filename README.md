@@ -28,6 +28,8 @@ ChatGPT・Claudeなど、どのAIでも大丈夫です。このリポジトリ�
 - 「最新のお仕事」はクライアントワークのみ。「お知らせ」に note・ポッドキャストなどを混ぜる構成です
 - noteの新着は `/api/note` 経由で自動表示されます（note ID: yuuuuui_ka）
 - `index.html` 内の `og:image` と ファビコンのリンクは、相対パスやデータ形式ではなく `https://portfolio.yuikataoka.workers.dev/ogp.jpg` / `/favicon.png` の絶対URLのままにすること（SNSでシェアしたときの画像表示に必要です）
+- `index.html` の `<head>` には canonical（`https://portfolio.yuikataoka.workers.dev/`）を入れること。foriioへのリンクは `https://www.foriio.com/yui-kataoka`、Threadsは `https://www.threads.com/@yuikataoka_works` を使うこと（旧URLは転送されるため）。サイトを作り直して書き出し直した場合は、この3点を再適用すること（2026-12-11に修正）
+- `/api/note` は2025年以降の記事だけを新しい順に6件返す（2020年初回公開の自己紹介が混ざらないように）。`/sitemap.xml` と `/robots.txt` は worker.js が返す
 - 公開しない仕事（テレ東と、スタディプラス、東京ソーシャルファーム、富士ソフト）は載せないこと。オイシックス（ORDeep）は社名と担当内容のみ可、記事リンクは不可
 
 ## 公開の仕組み
