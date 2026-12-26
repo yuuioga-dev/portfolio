@@ -613,6 +613,27 @@ a.cat-item:hover .cat-arrow { color: var(--pink); }
 .career .what { color: var(--ink-soft); }
 .career .what b { color: var(--ink); font-weight: 700; }
 
+/* ---------- services (提供サービス) ---------- */
+.svc-block { margin-top: var(--block-gap); }
+.svc-block:first-of-type { margin-top: 0; }
+.svc-nums { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; margin-top: 24px; }
+@media (min-width: 900px) { .svc-nums { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 48px; } }
+.svc-num { padding-top: 16px; border-top: 2px solid var(--pink); }
+.svc-num b { display: block; font-family: var(--font-sans); font-size: clamp(28px, 3.4vw, 36px); font-weight: 900; line-height: 1.2; letter-spacing: .01em; }
+.svc-num span { display: block; margin-top: 8px; color: var(--ink-soft); font-size: 13px; line-height: 1.8; }
+.svc-grid { display: grid; gap: 40px 48px; margin-top: 24px; }
+@media (min-width: 860px) { .svc-grid { grid-template-columns: 1fr 1fr; } }
+.svc-card { padding-top: 24px; border-top: 1px solid var(--line-strong); }
+.svc-card .svc-no { font-family: var(--font-sans); font-weight: 700; font-size: 13px; letter-spacing: .2em; line-height: 1; color: var(--lime-deep); }
+.svc-card h4 { margin: 14px 0 12px; font-family: var(--font-sans); font-size: 19px; font-weight: 700; letter-spacing: .02em; line-height: 1.65; word-break: auto-phrase; }
+.svc-card p { margin: 0; color: var(--ink-soft); font-size: 14.5px; }
+.svc-card .svc-ex { margin-top: 12px; color: var(--ink-faint); font-size: 13px; }
+.svc-note { margin-top: 40px; padding: 24px; background: var(--pink-tint); border-radius: var(--radius); color: var(--ink-body); font-size: 14.5px; }
+.svc-flow { margin: 24px 0 0; padding: 0; list-style: none; display: grid; gap: 0; border-top: 1px solid var(--line); counter-reset: svcflow; }
+.svc-flow li { counter-increment: svcflow; display: grid; grid-template-columns: 48px 1fr; gap: 16px; padding: 16px 2px; border-bottom: 1px solid var(--line); color: var(--ink-body); font-size: 15px; line-height: 1.85; }
+.svc-flow li::before { content: counter(svcflow, decimal-leading-zero); font-family: var(--font-sans); font-weight: 700; font-size: 13px; letter-spacing: .16em; color: var(--pink); padding-top: 4px; }
+.svc-area { margin-top: 24px; color: var(--ink-soft); font-size: 14.5px; }
+
 /* ---------- fields ---------- */
 .fields { display: grid; gap: 48px; }
 @media (min-width: 900px) { .fields { grid-template-columns: repeat(3, 1fr); gap: 48px; align-items: start; } }
@@ -1401,13 +1422,14 @@ footer .foot-copy { color: var(--ink-faint); font-size: 12.5px; letter-spacing: 
 <ol class="index-list">
 <li><a href="#latest"><span class="idx-num">01</span><span class="idx-en">Latest</span><span class="idx-ja">最新のお仕事</span></a></li>
 <li><a href="#selected"><span class="idx-num">02</span><span class="idx-en">Pickup</span><span class="idx-ja">ピックアップ</span></a></li>
-<li><a href="#works"><span class="idx-num">03</span><span class="idx-en">Works</span><span class="idx-ja">実績一覧</span></a></li>
-<li><a href="#activity"><span class="idx-num">04</span><span class="idx-en">Activity</span><span class="idx-ja">活動・連載</span></a></li>
-<li><a href="#profile"><span class="idx-num">05</span><span class="idx-en">Profile</span><span class="idx-ja">プロフィール</span></a></li>
-<li><a href="#fields"><span class="idx-num">06</span><span class="idx-en">Fields</span><span class="idx-ja">得意分野</span></a></li>
-<li><a href="#media"><span class="idx-num">07</span><span class="idx-en">Media</span><span class="idx-ja">掲載媒体</span></a></li>
-<li><a href="#note"><span class="idx-num">08</span><span class="idx-en">Note</span><span class="idx-ja">noteの記事</span></a></li>
-<li><a href="#contact"><span class="idx-num">09</span><span class="idx-en">Contact</span><span class="idx-ja">リンク・お問い合わせ</span></a></li>
+<li><a href="#services"><span class="idx-num">03</span><span class="idx-en">Services</span><span class="idx-ja">提供サービス</span></a></li>
+<li><a href="#works"><span class="idx-num">04</span><span class="idx-en">Works</span><span class="idx-ja">実績一覧</span></a></li>
+<li><a href="#activity"><span class="idx-num">05</span><span class="idx-en">Activity</span><span class="idx-ja">活動・連載</span></a></li>
+<li><a href="#profile"><span class="idx-num">06</span><span class="idx-en">Profile</span><span class="idx-ja">プロフィール</span></a></li>
+<li><a href="#fields"><span class="idx-num">07</span><span class="idx-en">Fields</span><span class="idx-ja">得意分野</span></a></li>
+<li><a href="#media"><span class="idx-num">08</span><span class="idx-en">Media</span><span class="idx-ja">掲載媒体</span></a></li>
+<li><a href="#note"><span class="idx-num">09</span><span class="idx-en">Note</span><span class="idx-ja">noteの記事</span></a></li>
+<li><a href="#contact"><span class="idx-num">10</span><span class="idx-en">Contact</span><span class="idx-ja">リンク・お問い合わせ</span></a></li>
 </ol>
 </div>
 </nav>
@@ -1459,6 +1481,47 @@ footer .foot-copy { color: var(--ink-faint); font-size: 12.5px; letter-spacing: 
 <a class="sel-link" href="https://cocreco.kodansha.co.jp/cocreco/general/study/hutoukou/FDxUh" target="_blank" rel="noopener">記事を読む<span aria-hidden="true">↗</span></a>
 </div>
 </article>
+</div>
+</div>
+</section>
+
+<section id="services" class="band-limesoft">
+<div class="wrap">
+<div class="sec-head">
+<div class="sec-head-text">
+<span class="sec-en">Services</span>
+<h2 class="sec-ja serif">提供サービス</h2>
+</div>
+</div>
+<div class="svc-block">
+<h3 class="work-cat-title">数字で見る実績</h3>
+<div class="svc-nums">
+<div class="svc-num"><b>400本以上</b><span>これまでに書いた記事</span></div>
+<div class="svc-num"><b>12.6万</b><span>note月間インプレッション（2026年12月・PV8,739）</span></div>
+<div class="svc-num"><b>総合9位</b><span>東洋経済オンライン記事ランキング（SixTONESコラム）</span></div>
+<div class="svc-num"><b>15以上</b><span>掲載媒体（東洋経済オンライン、ぴあ、Real Sound、Billboard JAPAN、日経クロスウーマン ほか）</span></div>
+</div>
+</div>
+<div class="svc-block">
+<h3 class="work-cat-title">提供サービス</h3>
+<div class="svc-grid">
+<div class="svc-card"><div class="svc-no">01</div><h4>インタビュー・対談記事</h4><p>人物インタビュー、対談構成。エンタメ、教育・子育て、働く人の物語。取材設計から原稿まで、オンライン・対面どちらも対応します。</p><p class="svc-ex">例：東洋経済オンライン「令和の社内婚」／コクリコ対談／Media116</p></div>
+<div class="svc-card"><div class="svc-no">02</div><h4>ライブレポート・エンタメコラム</h4><p>公演当日の囲み取材とライブレポート、エンタメ分析コラム。情報解禁に合わせた納品も可能です。</p><p class="svc-ex">例：ぴあ（King &amp; Prince、ONE N' ONLY）／Billboard JAPAN／東洋経済オンライン</p></div>
+<div class="svc-card"><div class="svc-no">03</div><h4>連載・企画持ち込み</h4><p>テーマ提案から連載構成まで。エンタメ×親・教育の目線が軸です。</p><p class="svc-ex">例：東洋経済オンライン連載／日経クロスウーマン</p></div>
+<div class="svc-card"><div class="svc-no">04</div><h4>書籍・冊子・企業コンテンツ</h4><p>プロフィールブックの対談原稿、企業メディアの取材記事、児童書の編集。</p><p class="svc-ex">例：『おしごと年鑑』／HIRAC FUND・Dawn Capital プロフィールブック／HotelBank</p></div>
+</div>
+<p class="svc-note">料金は、内容・文字数・取材方法によりお見積もりします。まずはメールで、媒体名・テーマ・希望納期をお知らせください。</p>
+</div>
+<div class="svc-block">
+<h3 class="work-cat-title">依頼の流れ</h3>
+<ol class="svc-flow">
+<li>メールで相談（媒体名・テーマ・希望納期・文字数の目安）</li>
+<li>企画・取材方法のすり合わせ、お見積もり</li>
+<li>取材（対面／オンライン）</li>
+<li>原稿提出、修正対応</li>
+<li>公開後、実績掲載の可否を確認</li>
+</ol>
+<p class="svc-area">対応エリア：埼玉・東京中心。取材出張はご相談ください。</p>
 </div>
 </div>
 </section>
